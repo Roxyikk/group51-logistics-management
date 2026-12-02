@@ -1,3 +1,60 @@
+# Tuxu Logistics | Group 51
+
+Tuxu Logistics is a shipment management system built with Flask and a browser interface. An administrator assigns a shipment to a customer, updates its status and records tracking events. Customers can view their assigned shipments and follow their progress.
+
+## Run the local demo
+
+Install Python 3.10 or later. Download and extract the source, then open a terminal in the folder that contains `run.py`. The first installation needs an internet connection. The commands below start the demo with local JSON storage.
+
+**Windows (PowerShell)**
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+$env:STORAGE_BACKEND = "json"
+.\.venv\Scripts\python.exe run.py
+```
+
+**macOS or Linux**
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+STORAGE_BACKEND=json .venv/bin/python run.py
+```
+
+Keep the terminal open and visit [the sign-in page](http://127.0.0.1:5001/login.html) on the same computer. Press Ctrl+C in the terminal to stop the server.
+
+| Demo role | Username | Password |
+| --- | --- | --- |
+| Administrator | `admin` | `Admin123!` |
+| Customer A | `customer` | `Customer123!` |
+| Customer B | `customer2` | `Customer123!` |
+
+To try the main workflow, sign in as the administrator, choose **New shipment** and assign it to `customer`. Add a tracking event and note the shipment number. Sign in as `customer` to view the event, then as `customer2` to check that the shipment does not appear in that account’s list.
+
+## Run with MongoDB
+
+Use an Atlas cluster or a MongoDB replica set that supports transactions. In a fresh terminal, copy `.env.example` to `.env`, choose `STORAGE_BACKEND=mongodb`, and enter your own connection URI and database name. For Atlas, allow your IP address and grant the database user read/write access to the target database.
+
+With the dependencies installed, run these commands from the project folder. On macOS or Linux, use `.venv/bin/python` for the interpreter.
+
+```powershell
+.\.venv\Scripts\python.exe -m flask --app backend.app:create_app check-db
+.\.venv\Scripts\python.exe -m flask --app backend.app:create_app init-db
+.\.venv\Scripts\python.exe -m flask --app backend.app:create_app create-admin
+.\.venv\Scripts\python.exe run.py
+```
+
+Run `init-db` and `create-admin` when setting up a new database. Sign in with the administrator you created and register a customer on the sign-in page. The demo accounts in the table belong to JSON storage.
+
+## Verification
+
+Install `requirements-dev.txt` with the same Python interpreter, then run `python -m unittest discover -v` with that interpreter. The 25 automated checks use temporary JSON data or MongoDB test doubles. Separate tests on a local MongoDB replica set covered shipment updates, access permissions, tracking, deletion and persistence after restart. All 150 requests in the five-session load test succeeded, but the increase in response time exceeded the project’s 20% target. [Recorded methodology and results](docs/VALIDATION.md)
+
+<details>
+<summary>Original project notes in Chinese</summary>
+
 # 物流管理系统
 
 可运行的课程项目版本，包含原生 HTML / JavaScript / Bootstrap 5 前端和 Flask 后端。管理员维护业务，客户仅能查看分配给自己的运单和物流信息。
@@ -106,3 +163,5 @@ JSON 模式使用进程内锁和原子替换，仅限单进程。MongoDB 模式�
 代码和依赖已完成接入，当前工作环境已用真实 Atlas 验证连接、索引和主要业务读写。管理员登录信息保存在本地 data/admin-credentials.env，不包含在源码包中；不要把此文件或 .env 上传。新环境仍需按 docs/MONGODB.md 配置并验证连接。连接失败会明确报错，不自动降级到 JSON。详情见 docs/VALIDATION.md。
 
 技术参考：[Flask 文档](https://flask.palletsprojects.com/en/stable/quickstart/)、[PyJWT 文档](https://pyjwt.readthedocs.io/en/latest/usage.html)。
+
+</details>
