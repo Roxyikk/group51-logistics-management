@@ -1,0 +1,2 @@
+# MongoDB dependencies are included in the main requirements.
+-r requirements.txt
