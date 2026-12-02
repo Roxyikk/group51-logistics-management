@@ -1,0 +1,18 @@
+Tuxu Logistics — English Edition
+
+Local demo (Python 3.10 or later)
+1. In the project folder, copy .env.example to .env.
+2. In .env, change STORAGE_BACKEND=mongodb to STORAGE_BACKEND=json.
+3. On Windows, run start.ps1 with PowerShell. On macOS, run start.command.
+   The first start installs dependencies and needs an internet connection.
+4. Open http://127.0.0.1:5001 and sign in:
+   Administrator: admin / Admin123!
+   Customer: customer / Customer123!
+   Second customer: customer2 / Customer123!
+
+For MongoDB, use STORAGE_BACKEND=mongodb with a configured replica set.
+See docs/MONGODB.md for connection, index and administrator setup.
+The English interface keeps the original stored status values for compatibility.
+Existing customer-entered names, addresses and tracking text are preserved.
+
+The original Chinese README and docs are included as project reference material.
